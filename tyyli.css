@@ -1,38 +1,30 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500&display=swap');
 
 /* ==================================================
-   FILOSOFIA22 – CSS
-   Rauhallinen, kirjallinen ja helposti luettava
-   Tumma ja vaalea teema
+   FILOSOFIA22 – GLOBAALI CSS
    ================================================== */
 
 
-/* ==================================================
-   1. TUMMAN TEEMAN MUUTTUJAT
-   ================================================== */
+/* 1. TUMMA TEEMA */
 
 :root {
   color-scheme: dark;
 
-  /* Tausta */
   --bg-gradient-top: #272323;
   --bg-gradient-bottom: #191717;
   --bg-surface: #302b2a;
 
-  /* Tekstit */
   --text-primary: #eee9e5;
   --text-secondary: #d2cac4;
   --text-muted: #a79d96;
 
-  /* Otsikot */
   --heading-shadow: rgba(255,255,255,0.04);
 
-  /* Reunat */
   --border-color: rgba(255,255,255,0.11);
   --strong-bg: rgba(255,255,255,0.035);
   --strong-border: #8c8179;
 
-  /* Painikkeet */
   --btn-bg: #383230;
   --btn-text: #eee9e5;
   --btn-border: rgba(255,255,255,0.12);
@@ -40,62 +32,57 @@
   --btn-hover-bg: #49413e;
   --btn-hover-text: #ffffff;
 
-  /* Typografia */
   --font-reading: 'Literata', Georgia, serif;
   --font-heading: 'Inter', sans-serif;
 
   --line-height: 1.75;
   --letter-spacing: 0;
 
-  /* Sivurakenne */
   --content-width: 760px;
   --reading-width: 660px;
 
-  /* Muotoilu */
   --radius: 12px;
   --transition: 0.2s ease;
 
-  /* Varjot */
   --card-shadow: 0 4px 16px rgba(0,0,0,0.17);
 }
 
 
-/* ==================================================
-   2. VAALEA TEEMA
-   ================================================== */
+/* 2. VAALEA TEEMA
+   Seuraa laitteen asetusta automaattisesti */
 
-html.light-theme,
-body.light-theme {
-  color-scheme: light;
+@media (prefers-color-scheme: light) {
 
-  --bg-gradient-top: #f4f0e9;
-  --bg-gradient-bottom: #fffdf9;
-  --bg-surface: #ffffff;
+  :root {
+    color-scheme: light;
 
-  --text-primary: #292522;
-  --text-secondary: #49423d;
-  --text-muted: #777069;
+    --bg-gradient-top: #f4f0e9;
+    --bg-gradient-bottom: #fffdf9;
+    --bg-surface: #ffffff;
 
-  --heading-shadow: rgba(0,0,0,0.025);
+    --text-primary: #292522;
+    --text-secondary: #49423d;
+    --text-muted: #777069;
 
-  --border-color: rgba(65,50,40,0.14);
-  --strong-bg: rgba(80,60,40,0.035);
-  --strong-border: #8d8175;
+    --heading-shadow: rgba(0,0,0,0.025);
 
-  --btn-bg: #f4f0e9;
-  --btn-text: #292522;
-  --btn-border: rgba(0,0,0,0.13);
-  --btn-shadow: rgba(0,0,0,0.09);
-  --btn-hover-bg: #eae3d9;
-  --btn-hover-text: #171411;
+    --border-color: rgba(65,50,40,0.14);
+    --strong-bg: rgba(80,60,40,0.035);
+    --strong-border: #8d8175;
 
-  --card-shadow: 0 4px 16px rgba(0,0,0,0.055);
+    --btn-bg: #f4f0e9;
+    --btn-text: #292522;
+    --btn-border: rgba(0,0,0,0.13);
+    --btn-shadow: rgba(0,0,0,0.09);
+    --btn-hover-bg: #eae3d9;
+    --btn-hover-text: #171411;
+
+    --card-shadow: 0 4px 16px rgba(0,0,0,0.055);
+  }
 }
 
 
-/* ==================================================
-   3. YLEISET ASETUKSET
-   ================================================== */
+/* 3. YLEISET ASETUKSET */
 
 *,
 *::before,
@@ -126,7 +113,6 @@ body {
   font-family: var(--font-heading);
   font-size: 1rem;
   line-height: 1.65;
-  letter-spacing: 0;
 
   color: var(--text-primary);
   background: transparent;
@@ -138,9 +124,7 @@ body {
 }
 
 
-/* ==================================================
-   4. SISÄLTÖALUE
-   ================================================== */
+/* 4. SISÄLTÖALUE */
 
 main {
   position: relative;
@@ -156,20 +140,7 @@ main {
 }
 
 
-/* Lukupalsta */
-
-.reading-content {
-  width: 100%;
-  max-width: var(--reading-width);
-
-  margin-left: auto;
-  margin-right: auto;
-}
-
-
-/* ==================================================
-   5. OTSIKOT
-   ================================================== */
+/* 5. OTSIKOT */
 
 h1,
 h2,
@@ -243,9 +214,7 @@ h6 {
 }
 
 
-/* ==================================================
-   6. LEIPÄTEKSTI
-   ================================================== */
+/* 6. LEIPÄTEKSTI */
 
 p {
   font-family: var(--font-reading);
@@ -297,9 +266,7 @@ a:hover {
 }
 
 
-/* ==================================================
-   7. LISTAT
-   ================================================== */
+/* 7. LISTAT */
 
 ul,
 ol {
@@ -307,8 +274,7 @@ ol {
   margin: 1.5rem 0;
 }
 
-ul li,
-ol li {
+li {
   font-family: var(--font-reading);
 
   color: var(--text-primary);
@@ -325,55 +291,31 @@ li::marker {
 }
 
 
-/* ==================================================
-   8. FILOSOFISET DIALOGIT
-   ================================================== */
+/* 8. DIALOGIT JA OSIOT */
 
-/* Puhujan nimi */
-
-.speaker {
-  display: inline-block;
-
-  font-family: var(--font-heading);
-
-  font-weight: 700;
-  font-size: 0.85em;
-
-  font-variant: small-caps;
-  letter-spacing: 0.05em;
-
-  color: var(--text-primary);
-
-  margin-right: 0.4rem;
-}
-
-
-/* Dialogin kokonaisuus */
-
-.dialogue {
+section {
   margin: 2.5rem 0;
 }
 
-
-/* Dialogin puheenvuorot */
-
-.dialogue p {
+section p {
   font-family: var(--font-reading);
-
   font-size: 1.025rem;
   line-height: 1.8;
+  margin-bottom: 1.8rem;
+}
 
-  margin: 0 0 1.8rem;
-
-  color: var(--text-primary);
+section strong {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85em;
+  font-variant: small-caps;
+  letter-spacing: 0.05em;
 }
 
 
-/* ==================================================
-   9. FILOSOFISET AJATUKSET JA KOROSTUKSET
-   ================================================== */
+/* 9. FILOSOFISET HUOMAUTUKSET */
 
-.philosophical-note {
+aside {
   margin: 2.5rem 0;
   padding: 1.2rem 1.5rem;
 
@@ -393,7 +335,7 @@ li::marker {
 }
 
 
-/* Lainaukset */
+/* 10. LAINAUKSET */
 
 blockquote {
   margin: 2.5rem 0;
@@ -411,18 +353,9 @@ blockquote {
 }
 
 
-/* ==================================================
-   10. TEEMANVAIHTONAPPI
-   ================================================== */
+/* 11. PAINIKKEET */
 
-#themeToggle {
-  position: fixed;
-
-  top: 1rem;
-  right: 1rem;
-
-  z-index: 1000;
-
+button {
   padding: 0.65rem 1.1rem;
 
   font-family: var(--font-heading);
@@ -448,38 +381,22 @@ blockquote {
     box-shadow var(--transition);
 }
 
-#themeToggle:hover {
+button:hover {
   background: var(--btn-hover-bg);
   color: var(--btn-hover-text);
 
   transform: translateY(-2px);
 }
 
-#themeToggle:active {
+button:active {
   transform: translateY(0);
 }
 
 
-/* ==================================================
-   11. ARTIKKELILISTA
-   ================================================== */
+/* 12. ARTIKKELIT */
 
-.article-list {
-  display: grid;
-
-  grid-template-columns: 1fr;
-  gap: 1.6rem;
-
-  list-style: none;
-
-  padding: 0;
-  margin: 3rem 0;
-}
-
-
-/* Artikkelikortti */
-
-.article-box {
+article {
+  margin: 2rem 0;
   padding: 1.6rem;
 
   background: var(--strong-bg);
@@ -495,16 +412,13 @@ blockquote {
     border-color var(--transition);
 }
 
-.article-box:hover {
+article:hover {
   transform: translateY(-2px);
 
   box-shadow: 0 9px 22px var(--btn-shadow);
 }
 
-
-/* Artikkelin otsikko */
-
-.article-title {
+article h2 {
   margin: 0 0 1rem;
   padding: 0;
 
@@ -515,18 +429,11 @@ blockquote {
 
   font-weight: 600;
 
-  color: var(--text-primary);
-
   text-align: left;
-  text-transform: none;
-
   text-shadow: none;
 }
 
-
-/* Artikkelin esittelyteksti */
-
-.article-preview {
+article p {
   margin: 0 0 1.5rem;
 
   font-family: var(--font-reading);
@@ -537,10 +444,7 @@ blockquote {
   color: var(--text-secondary);
 }
 
-
-/* Artikkelin linkki */
-
-.article-link {
+article a {
   display: inline-block;
 
   padding: 0.6rem 1.1rem;
@@ -564,7 +468,7 @@ blockquote {
     transform var(--transition);
 }
 
-.article-link:hover {
+article a:hover {
   background: var(--btn-hover-bg);
   color: var(--btn-hover-text);
 
@@ -572,9 +476,7 @@ blockquote {
 }
 
 
-/* ==================================================
-   12. TEKSTIN VALINTA
-   ================================================== */
+/* 13. TEKSTIN VALINTA */
 
 ::selection {
   background: var(--text-primary);
@@ -582,9 +484,7 @@ blockquote {
 }
 
 
-/* ==================================================
-   13. NÄPPÄIMISTÖKÄYTTÖ
-   ================================================== */
+/* 14. NÄPPÄIMISTÖKÄYTTÖ */
 
 :focus-visible {
   outline: 2px solid var(--text-secondary);
@@ -592,9 +492,7 @@ blockquote {
 }
 
 
-/* ==================================================
-   14. MOBIILINÄKYMÄ
-   ================================================== */
+/* 15. MOBIILINÄKYMÄ */
 
 @media (max-width: 600px) {
 
@@ -605,10 +503,6 @@ blockquote {
 
   main {
     padding: 2.2rem 0.55rem 3.5rem;
-  }
-
-  .reading-content {
-    max-width: 100%;
   }
 
   h1 {
@@ -628,18 +522,16 @@ blockquote {
   p {
     font-size: 1rem;
     line-height: 1.75;
-
     margin-bottom: 1.5em;
   }
 
-  .dialogue p {
+  section p {
     font-size: 1rem;
     line-height: 1.8;
-
     margin-bottom: 1.7rem;
   }
 
-  .philosophical-note,
+  aside,
   blockquote {
     padding-left: 1rem;
     padding-right: 1rem;
@@ -648,23 +540,18 @@ blockquote {
     line-height: 1.75;
   }
 
-  .article-box {
+  article {
     padding: 1.2rem;
   }
 
-  #themeToggle {
-    top: 0.6rem;
-    right: 0.6rem;
-
+  button {
     padding: 0.5rem 0.8rem;
     font-size: 0.82rem;
   }
 }
 
 
-/* ==================================================
-   15. VÄHENNETTY LIIKE
-   ================================================== */
+/* 16. VÄHENNETTY LIIKE */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -680,17 +567,15 @@ blockquote {
     animation-iteration-count: 1 !important;
   }
 
-  .article-box:hover,
-  .article-link:hover,
-  #themeToggle:hover {
+  article:hover,
+  article a:hover,
+  button:hover {
     transform: none;
   }
 }
 
 
-/* ==================================================
-   16. TULOSTUS
-   ================================================== */
+/* 17. TULOSTUS */
 
 @media print {
 
@@ -716,21 +601,21 @@ blockquote {
   h4,
   h5,
   h6,
-  .speaker {
+  strong {
     color: #222222 !important;
     text-shadow: none !important;
   }
 
-  #themeToggle {
+  button {
     display: none;
   }
 
-  .article-box {
+  article {
     box-shadow: none;
     border: 1px solid #cccccc;
   }
 
-  .article-box:hover {
+  article:hover {
     transform: none;
   }
 

@@ -111,10 +111,10 @@ body {
   min-height: 100vh;
 
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 1,25rem;
   line-height: 1.65;
 
-  color: var(--text-primary);
+  color: grey;
   background: transparent;
 
   overflow-x: hidden;
